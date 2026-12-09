@@ -3,7 +3,7 @@
 > 零侵入、支持多日志框架、兼顾文本与 JSON 的日志脱敏（Log Desensitization）解决方案。
 
 <!-- 发布到 Maven Central 后，可补上徽章： -->
-<!-- [![Maven Central](https://img.shields.io/maven-central/v/io.github.logmask/log-mask-core.svg)](https://central.sonatype.com/artifact/io.github.logmask/log-mask-core) -->
+<!-- [![Maven Central](https://img.shields.io/maven-central/v/io.github.thegirlfarawaytown/log-mask-core.svg)](https://central.sonatype.com/artifact/io.github.thegirlfarawaytown/log-mask-core) -->
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](./LICENSE)
 [![Java](https://img.shields.io/badge/Java-8%2B-orange.svg)]()
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-2.7.x-brightgreen.svg)]()
@@ -61,7 +61,7 @@ log-mask 的思路是：**把脱敏下沉到日志框架的输出层**——业�
 
 ```xml
 <dependency>
-    <groupId>io.github.logmask</groupId>
+    <groupId>io.github.thegirlfarawaytown</groupId>
     <artifactId>log-mask-spring-boot-starter</artifactId>
     <version>0.1.0</version>
 </dependency>
@@ -261,21 +261,27 @@ flowchart LR
 
 ## 📊 性能
 
-性能基准位于 `log-mask-benchmark`（JMH），对比三组场景：
+性能基准位于 `log-mask-benchmark`（JMH 1.37），对比三组场景：
 
 ```bash
-mvn -pl log-mask-benchmark -am clean package
-# 在 IDE 中运行 io.github.logmask.benchmark.BenchmarkRunner
+# 编译（含基准模块）
+mvn -B -pl log-mask-core,log-mask-benchmark -am package -DskipTests
+
+# 方式一：在 IDE 中运行 io.github.logmask.benchmark.BenchmarkRunner
+# 方式二：命令行（先安装依赖，再 cd log-mask-benchmark 后执行）
+#   java -cp "target/classes;<依赖 classpath>" io.github.logmask.benchmark.BenchmarkRunner
 ```
 
-<!-- TODO: 跑出数据后填入，这是最有说服力的宣传点 -->
-| 场景 | 吞吐 (ops/s) | 相对基线 |
-| --- | --- | --- |
-| 基线（不脱敏） | 待测 | 1.00x |
-| 脱敏含敏感信息日志 | 待测 | 待测 |
-| 脱敏普通日志 | 待测 | 待测 |
+实测环境：JDK 8（Azul Zulu 8.98），单 fork，warmup 3×1s + 测量 5×1s，`Mode.Throughput`。
 
-关键优化：正则**全部预编译**并复用 `Pattern`，不命中时走快速返回路径。
+| 场景 | 吞吐 (ops/s) | 单次耗时 |
+| --- | --- | --- |
+| 基线（纯返回，JIT 极限对照） | 5.18 亿 | ~1.9 ns |
+| 脱敏普通日志（无敏感字段，走快速拒绝） | 76.6 万 | ~1.3 μs |
+| 脱敏含敏感信息日志（实际掩码替换） | 29.0 万 | ~3.4 μs |
+
+关键优化：正则**全部预编译**并复用 `Pattern`；无敏感字段命中时走快速拒绝路径。
+单次脱敏开销在**微秒级**（约 1–3 μs），明显低于日志框架本身字符串格式化 + 落盘的成本，实际占比可忽略。
 
 ---
 

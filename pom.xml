@@ -6,15 +6,11 @@
 
     <!--
         ============================================================
-        TODO: 发布前必须替换的占位符（全局搜索 YOUR_ 即可定位）
-          1. groupId      -> io.github.<你的 GitHub 用户名>
-          2. url          -> 你的 GitHub 仓库地址
-          3. scm.*        -> 同上
-          4. developers   -> 你的名字 / 邮箱
-          5. <version>    -> 发布正式版时去掉 -SNAPSHOT
+        发布前唯一待办：把 <version> 从 -SNAPSHOT 改为正式版号（如 0.1.0）。
+        groupId / url / scm / developers 均已确定，无需再改。
         ============================================================
     -->
-    <groupId>io.github.logmask</groupId>
+    <groupId>io.github.thegirlfarawaytown</groupId>
     <artifactId>log-mask-parent</artifactId>
     <version>0.1.0-SNAPSHOT</version>
     <packaging>pom</packaging>
@@ -36,7 +32,7 @@
         <developer>
             <id>thegirlfarawaytown</id>
             <name>thegirlfarawaytown</name>
-            <email>YOUR_EMAIL</email>
+            <email>759979544@qq.com</email>
             <url>https://github.com/thegirlfarawaytown</url>
             <roles>
                 <role>owner</role>
@@ -107,32 +103,32 @@
 
             <!-- 自研模块 -->
             <dependency>
-                <groupId>io.github.logmask</groupId>
+                <groupId>io.github.thegirlfarawaytown</groupId>
                 <artifactId>log-mask-core</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>io.github.logmask</groupId>
+                <groupId>io.github.thegirlfarawaytown</groupId>
                 <artifactId>log-mask-logback</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>io.github.logmask</groupId>
+                <groupId>io.github.thegirlfarawaytown</groupId>
                 <artifactId>log-mask-log4j2</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>io.github.logmask</groupId>
+                <groupId>io.github.thegirlfarawaytown</groupId>
                 <artifactId>log-mask-json</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>io.github.logmask</groupId>
+                <groupId>io.github.thegirlfarawaytown</groupId>
                 <artifactId>log-mask-annotation</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>io.github.logmask</groupId>
+                <groupId>io.github.thegirlfarawaytown</groupId>
                 <artifactId>log-mask-spring-boot-starter</artifactId>
                 <version>${project.version}</version>
             </dependency>

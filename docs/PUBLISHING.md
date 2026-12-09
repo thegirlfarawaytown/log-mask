@@ -9,31 +9,22 @@
 | 事项 | 说明 |
 | --- | --- |
 | Sonatype 账号 | 在 https://central.sonatype.com 注册（可用 GitHub 登录） |
-| 命名空间 | 推荐 `io.github.<你的GitHub用户名>`，通过 GitHub 验证所有权 |
+| 命名空间 | `io.github.thegirlfarawaytown`（已有 GitHub 同名用户，直接验证所有权） |
 | GPG 密钥 | 用于给构件签名，Central 强制要求 |
 | GitHub Secrets | 供 `release.yml` 使用 |
 
 ---
 
-## 1. 替换 POM 占位符
+## 1. 坐标（已确定）
 
-全局搜索 `YOUR_`，逐个替换：
+本仓库的核心坐标已定，无需再替换：
 
-```xml
-<groupId>io.github.logmask</groupId>          <!-- 改成 io.github.你的用户名 -->
-<url>https://github.com/thegirlfarawaytown/log-mask</url>
-<scm>...</scm>
-<developers>...</developers>
-```
+- `groupId`：`io.github.thegirlfarawaytown`
+- 仓库地址：`https://github.com/thegirlfarawaytown/log-mask`
+- 开发者：`thegirlfarawaytown <759979544@qq.com>`
 
-同时替换 `README.md`、`CHANGELOG.md`、`CONTRIBUTING.md` 里的 `thegirlfarawaytown`。
-
-> 注意：`groupId` 改了之后，各子模块 `<parent>` 里的 `groupId` 也要同步改：
-> ```bash
-> # Linux / macOS
-> grep -rl 'io.github.logmask' . | xargs sed -i 's/io\.github\.logmask/io.github.你的用户名/g'
-> ```
-> Windows 下建议用 IDE 的"全局替换"。
+> 注意：Maven `groupId`（`io.github.thegirlfarawaytown`）与 Java 包名
+> （`io.github.logmask.*`）是两回事、相互独立，改 groupId 不影响包名。
 
 ---
 
@@ -41,7 +32,7 @@
 
 1. 登录 https://central.sonatype.com
 2. 进入 **Namespaces** → **Verify Namespace**
-3. 输入 `io.github.你的用户名`
+3. 输入 `io.github.thegirlfarawaytown`
 4. 按提示在 GitHub 创建同名公开仓库，或添加 DNS TXT 记录
 5. 验证通过后状态变为 `Verified`
 
@@ -158,13 +149,13 @@ git push origin v0.1.0
 
 通常 10~30 分钟后可在 Central 搜到：
 
-- https://central.sonatype.com/artifact/io.github.你的用户名/log-mask-core
-- https://repo1.maven.org/maven2/io/github/你的用户名/
+- https://central.sonatype.com/artifact/io.github.thegirlfarawaytown/log-mask-core
+- https://repo1.maven.org/maven2/io/github/thegirlfarawaytown/
 
 验证真实可用：
 
 ```bash
-mvn dependency:get -Dartifact=io.github.你的用户名:log-mask-core:0.1.0
+mvn dependency:get -Dartifact=io.github.thegirlfarawaytown:log-mask-core:0.1.0
 ```
 
 ---

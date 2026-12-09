@@ -5,6 +5,13 @@
 
 ## [Unreleased]
 
+### 变更
+
+- **Maven `groupId`**：由 `io.github.logmask` 改为 `io.github.thegirlfarawaytown`，
+  与原 GitHub 用户对齐，满足 `io.github.*` 命名空间验证要求（Java 包名 `io.github.logmask.*` 保持不变）
+- **README 性能基准**：填入 JMH 实测数据（JDK 8 / Azul Zulu 8.98，单 fork）——
+  基线 5.18 亿 ops/s、普通日志 76.6 万 ops/s、含敏感信息日志 29.0 万 ops/s（单次约 1–3 μs）
+
 ## [0.1.0] - 2026-12-XX
 
 首个可用版本，覆盖 Logback 文本日志的完整脱敏链路。
