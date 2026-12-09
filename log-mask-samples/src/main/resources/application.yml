@@ -1,0 +1,11 @@
+# log-mask 示例配置
+log-mask:
+  enabled: true
+  default-strategy: common     # common / full / hash / keep-length
+  keep-head: 3                 # 保留头部字符数
+  keep-tail: 4                 # 保留尾部字符数
+  rules:
+    - keyword: password
+      strategy: full
+    - regex: "1[3-9]\\d{9}"
+      strategy: common

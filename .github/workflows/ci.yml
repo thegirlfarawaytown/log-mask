@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: JDK ${{ matrix.java }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # Java 8 是本项目的最低兼容目标，必须保证通过
+        java: [ '8', '11', '17' ]
+        os: [ ubuntu-latest ]
+        include:
+          # Windows 上额外验证一次，覆盖 GBK 编码等平台差异
+          - java: '8'
+            os: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK ${{ matrix.java }}
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: ${{ matrix.java }}
+          cache: 'maven'
+
+      - name: Show environment
+        run: |
+          java -version
+          mvn -v
+
+      - name: Build and test
+        run: mvn -B -ntp clean verify
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-reports-jdk${{ matrix.java }}-${{ matrix.os }}
+          path: '**/target/surefire-reports/*.txt'
+          if-no-files-found: ignore
+
+  release-build-check:
+    name: Release profile sanity check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 8
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '8'
+          cache: 'maven'
+
+      # 校验 sources/javadoc 能正常生成（不做 GPG 签名与上传）
+      - name: Package with release profile (skip signing)
+        run: mvn -B -ntp -P release -DskipTests -Dgpg.skip=true package
+
+      - name: Verify artifacts
+        run: |
+          echo "=== jars produced ==="
+          find . -path '*/target/*.jar' -not -name '*sources*' -not -name '*javadoc*' | sort
+          echo "=== sources/javadoc jars ==="
+          find . -path '*/target/*-sources.jar' -o -path '*/target/*-javadoc.jar' | sort

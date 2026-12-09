@@ -1,0 +1,4 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+io.github.logmask.spring.boot.autoconfigure.LogMaskAutoConfiguration
+org.springframework.boot.env.EnvironmentPostProcessor=\
+io.github.logmask.spring.boot.autoconfigure.LogMaskEnvironmentPostProcessor

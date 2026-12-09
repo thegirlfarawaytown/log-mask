@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>io.github.logmask</groupId>
+        <artifactId>log-mask-parent</artifactId>
+        <version>0.1.0-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>log-mask-json</artifactId>
+    <name>log-mask-json</name>
+    <description>logstash-logback-encoder 的结构化日志（JSON）值脱敏器。</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>io.github.logmask</groupId>
+            <artifactId>log-mask-core</artifactId>
+        </dependency>
+        <!-- optional：仅在使用 logstash-logback-encoder 输出 JSON 日志时需要 -->
+        <dependency>
+            <groupId>net.logstash.logback</groupId>
+            <artifactId>logstash-logback-encoder</artifactId>
+            <optional>true</optional>
+        </dependency>
+    </dependencies>
+</project>

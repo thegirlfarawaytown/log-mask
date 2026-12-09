@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>io.github.logmask</groupId>
+        <artifactId>log-mask-parent</artifactId>
+        <version>0.1.0-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>log-mask-logback</artifactId>
+    <name>log-mask-logback</name>
+    <description>Logback MessageConverter 脱敏实现。</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>io.github.logmask</groupId>
+            <artifactId>log-mask-core</artifactId>
+        </dependency>
+        <!-- optional：由使用方自行提供 logback，不强制传递 -->
+        <dependency>
+            <groupId>ch.qos.logback</groupId>
+            <artifactId>logback-classic</artifactId>
+            <optional>true</optional>
+        </dependency>
+    </dependencies>
+</project>
